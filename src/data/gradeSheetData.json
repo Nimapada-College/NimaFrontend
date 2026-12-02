@@ -1,0 +1,32 @@
+{
+  "documentType": "GRADE SHEET",
+  "studentInfo": {
+    "name": "",
+    "course": "",
+    "coreTwo": "",
+    "college": "NIMAPARA AUTONOMOUS COLLEGE ,NIMAPARA, DIST: PURI, ODISHA ",
+    "examRollNo": "",
+    "registrationNo": "",
+    "mediumOfExam": ""
+  },
+  "gradeDetails": [],
+  "totals": {
+    "totalCredits": 0,
+    "totalCreditPoints": 0
+  },
+  "gradingSystem": [
+    { "grade": "O", "marksRange": "90-100", "gradePoints": "10" },
+    { "grade": "A+", "marksRange": "80-89", "gradePoints": "9" },
+    { "grade": "A", "marksRange": "70-79", "gradePoints": "8" },
+    { "grade": "B+", "marksRange": "60-69", "gradePoints": "7" },
+    { "grade": "B", "marksRange": "50-59", "gradePoints": "6" },
+    { "grade": "C", "marksRange": "45-49", "gradePoints": "5" },
+    { "grade": "D", "marksRange": "40-44", "gradePoints": "4" },
+    { "grade": "F", "marksRange": "Below 40", "gradePoints": "0" },
+    { "grade": "Ab", "marksRange": "00", "gradePoints": "0" },
+    { "grade": "MP", "marksRange": "00", "gradePoints": "0" }
+  ],
+  "controllerOfExaminations": "CONTROLLER OF EXAMINATIONS",
+  "disclaimer": "Disclaimer : The results are Provisional and subject to change after post publication scrutiny by Nimapara autonomous College. Nimapara autonomous College/XappSoftTechonologies pvt.ltd is not responsible for any inadvertent error that may have crept into the results being displayed."
+}
+
