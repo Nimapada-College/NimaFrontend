@@ -370,7 +370,7 @@ const AdmitCard = ({ user }) => {
       <div className="error-container">
         <h3>Error</h3>
         <p>{error}</p>
-        <button onClick={fetchStudentData} className="retry-btn">Try Again</button>
+        <button onClick={() => fetchStudentData()} className="retry-btn">Try Again</button>
       </div>
     );
   }
