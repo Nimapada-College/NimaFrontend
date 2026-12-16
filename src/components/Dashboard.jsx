@@ -83,6 +83,24 @@ export default function Dashboard({ user }) {
 
       <div className="dashboard-content">
         <h2 className="section-title">Student Portal</h2>
+
+        {(!submittedAbcId || String(user?.batch) === '2026') && (
+          <div className="portal-notice-banner" role="alert">
+            <div className="portal-notice-badge">NOTICE</div>
+            <div className="portal-notice-text">
+              {String(user?.batch) === '2026' && (
+                <p>
+                  <strong>UG 2026 Admit Card:</strong> Admit cards for the 2026 batch are not published yet and will be available after the official college notice.
+                </p>
+              )}
+              {!submittedAbcId && (
+                <p>
+                  <strong>ABC ID Mandatory:</strong> Submitting your ABC ID is mandatory to view and download your Admit Card. Please register your ABC ID below when you need your admit card.
+                </p>
+              )}
+            </div>
+          </div>
+        )}
         
         <div className="dashboard-grid">
           {/* Admit Card */}
@@ -246,7 +264,9 @@ export default function Dashboard({ user }) {
             </div>
           ) : (
             <div className="abc-id-prompt">
-              <p>Register your Academic Bank of Credits (ABC) ID</p>
+              <p>
+                <strong>ABC ID is mandatory for your Admit Card.</strong> Please register your Academic Bank of Credits (ABC) ID before accessing your admit card.
+              </p>
               <button 
                 className="btn-add-abc" 
                 onClick={() => setShowAbcForm(true)}

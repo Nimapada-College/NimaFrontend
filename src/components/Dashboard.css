@@ -446,3 +446,40 @@
   cursor: not-allowed;
 }
 
+.portal-notice-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #fff8e1;
+  border: 1px solid #ffe08a;
+  border-left: 5px solid #e0a800;
+  color: #5c4300;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.portal-notice-badge {
+  background: #e0a800;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.portal-notice-text p {
+  margin: 0;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+.portal-notice-text p + p {
+  margin-top: 6px;
+}
+
+

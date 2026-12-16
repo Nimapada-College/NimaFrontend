@@ -25,11 +25,12 @@ const AdmitCard = ({ user }) => {
   const [availableSemesters, setAvailableSemesters] = useState([]);
   const [selectedSemester, setSelectedSemester] = useState('');
   const [semesterLoading, setSemesterLoading] = useState(false);
+  const [blockedInfo, setBlockedInfo] = useState(null);
   const fileInputRef = useRef(null);
-  // showAbcForm removed â€” ABC ID form is always visible when ABC ID is missing
+  // showAbcForm removed — ABC ID form is always visible when ABC ID is missing
 
   const fetchStudentData = async (semesterKey = selectedSemester) => {
-    setLoading(!studentData);
+    setLoading(!studentData && !blockedInfo);
     setSemesterLoading(!!studentData);
     setError('');
     try {
@@ -57,6 +58,19 @@ const AdmitCard = ({ user }) => {
       console.log('Admit card API response:', response.data);
 
       if (response.data && response.data.autonomousRollNo) {
+        const hasAbc = !!(response.data.ABC_ID && String(response.data.ABC_ID).trim() !== '');
+        if (!hasAbc) {
+          setStudentData(null);
+          setBlockedInfo({
+            admitCardBlocked: true,
+            reason: 'ABC_ID_REQUIRED',
+            hasAbcId: false,
+            message:
+              'ABC ID is mandatory for the admit card. Please submit your ABC ID first to view and download your admit card.',
+          });
+          return;
+        }
+        setBlockedInfo(null);
         setStudentData(response.data);
         setAvailableSemesters(response.data.availableSemesters || []);
         setSelectedSemester(response.data.semesterKey || semesterKey || '');
@@ -68,7 +82,11 @@ const AdmitCard = ({ user }) => {
       }
     } catch (err) {
       console.error('Error fetching student data:', err);
-      if (err.response?.data?.message) {
+      if (err.response?.status === 403 && err.response?.data?.admitCardBlocked) {
+        setStudentData(null);
+        setBlockedInfo(err.response.data);
+        setError('');
+      } else if (err.response?.data?.message) {
         setError(err.response.data.message);
       } else {
         setError('Failed to fetch student data. Please try again.');
@@ -365,6 +383,75 @@ const AdmitCard = ({ user }) => {
     );
   }
 
+  if (blockedInfo) {
+    const isBatchHold = blockedInfo.reason === 'BATCH_NOT_PUBLISHED';
+    return (
+      <div className="admit-card-container">
+        <div className="admit-card-notice-card">
+          <div className="admit-card-notice-badge">
+            {isBatchHold ? 'ADMIT CARD NOTICE' : 'ABC ID REQUIRED'}
+          </div>
+          <h2>
+            {isBatchHold
+              ? 'Admit Card Not Published Yet'
+              : 'ABC ID Mandatory for Admit Card'}
+          </h2>
+          <p className="admit-card-notice-main">{blockedInfo.message}</p>
+
+          <div className="admit-card-mandatory-box">
+            <strong>Notice for Students:</strong> ABC ID is mandatory for generating and viewing your Admit Card. Please submit your ABC ID below when you need your admit card.
+          </div>
+
+          {blockedInfo.hasAbcId ? (
+            <div className="admit-card-abc-confirmed">
+              ABC ID Registered: <strong>{blockedInfo.ABC_ID}</strong>
+            </div>
+          ) : (
+            <form onSubmit={handleAbcIdSubmit} className="abc-id-form admit-card-abc-inline">
+              <label htmlFor="blocked-abc-id" className="admit-card-abc-label">
+                Enter your ABC ID <span className="mandatory-badge">Required</span>
+              </label>
+              <input
+                id="blocked-abc-id"
+                type="text"
+                value={abcId}
+                onChange={(e) => setAbcId(e.target.value)}
+                placeholder="Enter your 12-digit ABC ID"
+                required
+                minLength={5}
+                className="abc-id-input"
+              />
+              <div className="abc-form-actions">
+                <button
+                  type="submit"
+                  className="requirement-btn primary"
+                  disabled={isSubmittingAbc}
+                >
+                  {isSubmittingAbc ? 'Submitting...' : 'Submit ABC ID'}
+                </button>
+              </div>
+              {abcMessage && (
+                <div className={`requirement-message ${abcMessage.includes('success') ? 'success' : 'error'}`}>
+                  {abcMessage}
+                </div>
+              )}
+            </form>
+          )}
+
+          <div className="admit-card-notice-actions">
+            <button
+              type="button"
+              className="return-login-btn"
+              onClick={() => navigate('/dashboard')}
+            >
+              Back to Dashboard
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (error) {
     return (
       <div className="error-container">
@@ -390,12 +477,13 @@ const AdmitCard = ({ user }) => {
 
   const hasAbcId = !!(studentData?.ABC_ID && studentData.ABC_ID !== null && studentData.ABC_ID !== '');
 
-  // Download requires a profile photo. ABC ID is optional and prints blank if missing.
-  const canDownload = () => !!profileImage;
+  // Download requires both a profile photo and ABC ID.
+  const canDownload = () => !!profileImage && hasAbcId;
 
   const getDownloadRestrictionMessage = () => {
     const missing = [];
     if (!profileImage) missing.push('upload your profile photo');
+    if (!hasAbcId) missing.push('register your ABC ID');
     if (missing.length === 0) return '';
     return `Please ${missing.join(' and ')}`;
   };
@@ -744,11 +832,11 @@ const AdmitCard = ({ user }) => {
                 </div>
               )}
 
-              {/* ABC ID Registration - Optional */}
+              {/* ABC ID Registration - Mandatory */}
               {!hasAbcId && (
                 <div className="requirement-item">
                   <div className="requirement-header">
-                    <h4>ABC ID Registration (Optional)</h4>
+                    <h4>ABC ID Registration <span className="mandatory-badge">Required</span></h4>
                   </div>
                   <div className="requirement-content">
                     <form onSubmit={handleAbcIdSubmit} className="abc-id-form">
