@@ -172,7 +172,6 @@ export default function Login({ onLogin }) {
         <div className="college-header">
           <h1 className="system-title">Student Management System</h1>
           <h2 className="login-title">Student Login</h2>
-          <p className="login-subtitle">Enter your credentials to access your admit card</p>
         </div>
 
         {!loginOpen && (
