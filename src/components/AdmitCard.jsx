@@ -7,6 +7,24 @@ import config from '../config';
 import './AdmitCard.css';
 import CollegeNameHeading from './CollegeNameHeading';
 
+const UG_2026_ADMIT_CARD_ENABLED = import.meta.env.VITE_ENABLE_UG2026_ADMIT_CARD === 'true';
+
+const isUg2026Student = (user) => {
+  if (!user) return false;
+  if (String(user.batch || '').trim() === '2026') return true;
+  if (String(user.studentType || '').toUpperCase().includes('2026')) return true;
+  const roll = String(user.autonomousRollNo || '').trim().toUpperCase();
+  const isPg =
+    roll.includes('111NAC') ||
+    roll.includes('153NAC') ||
+    roll.includes('155NAC') ||
+    roll.includes('156NAC') ||
+    roll.includes('181NAC') ||
+    roll.startsWith('NACMFC');
+  if (isPg) return false;
+  return /^NAC[A-Z]+26/.test(roll) || /^\d{2}NAC26/.test(roll);
+};
+
 const AdmitCard = ({ user }) => {
   const navigate = useNavigate();
   const [studentData, setStudentData] = useState(null);
@@ -35,6 +53,34 @@ const AdmitCard = ({ user }) => {
     setError('');
     try {
       const token = localStorage.getItem('token');
+
+      if (isUg2026Student(user) && !UG_2026_ADMIT_CARD_ENABLED) {
+        let hasAbcId = false;
+        let existingAbc = null;
+        try {
+          const abcRes = await axios.get(`${config.API_BASE_URL}/abc-id/my-submission`, {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          if (abcRes.data?.hasSubmitted && abcRes.data?.ABC_ID) {
+            hasAbcId = true;
+            existingAbc = abcRes.data.ABC_ID;
+          }
+        } catch {
+          // Still show the 2026 admit card notice even if ABC check fails
+        }
+        setStudentData(null);
+        setBlockedInfo({
+          admitCardBlocked: true,
+          reason: 'BATCH_NOT_PUBLISHED',
+          batch: '2026',
+          hasAbcId,
+          ABC_ID: existingAbc,
+          message:
+            'Admit card for UG 2026 batch is not published yet. It will be displayed after the official college notice.',
+        });
+        return;
+      }
+
       const params = new URLSearchParams({
         autonomousRollNo: user.autonomousRollNo,
       });
@@ -454,10 +500,15 @@ const AdmitCard = ({ user }) => {
 
   if (error) {
     return (
-      <div className="error-container">
-        <h3>Error</h3>
-        <p>{error}</p>
-        <button onClick={() => fetchStudentData()} className="retry-btn">Try Again</button>
+      <div className="admit-card-container">
+        <div className="error-container">
+          <h3>Error</h3>
+          <p>{error}</p>
+          <div className="admit-card-error-actions">
+            <button onClick={() => fetchStudentData()} className="retry-btn">Try Again</button>
+            <button onClick={() => navigate('/dashboard')} className="return-login-btn">Back to Dashboard</button>
+          </div>
+        </div>
       </div>
     );
   }
@@ -620,6 +671,10 @@ const AdmitCard = ({ user }) => {
         </div>
       ) : (
         <div className="preview-container">
+          <div className="admit-card-mandatory-box" style={{ marginBottom: '16px' }}>
+            <strong>Notice:</strong> ABC ID is mandatory for all students to view and download the Admit Card.
+          </div>
+
           {availableSemesters.length > 0 && (
             <div className="semester-selector">
               <label htmlFor="semester-select">Select Semester</label>
