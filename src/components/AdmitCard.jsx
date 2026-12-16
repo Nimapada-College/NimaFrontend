@@ -209,13 +209,13 @@ const AdmitCard = ({ user }) => {
     if (studentData?.autonomousRollNo?.includes('BBA')) return 'BBA';
     const code = extractBatchCodeFromRollNo(studentData?.autonomousRollNo);
     if (code === 'pg') return 'PG';
-    // Both 2024 and 2025 batch UG students
-    if (code === '24' || code === '25') return 'UG';
+    // 2024, 2025, and 2026 batch UG students
+    if (code === '24' || code === '25' || code === '26') return 'UG';
     return 'STUDENT';
   };
 
   const getStream = () => {
-    if (getBatchYear() === '2025' && studentData?.Stream) {
+    if ((getBatchYear() === '2025' || getBatchYear() === '2026') && studentData?.Stream) {
       return studentData.Stream;
     }
 

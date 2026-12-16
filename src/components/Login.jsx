@@ -75,6 +75,13 @@ export default function Login({ onLogin }) {
     setError('');
 
     try {
+      const trimmedRoll = rollNumber.trim();
+      if (!trimmedRoll) {
+        setError('Please enter your Autonomous Roll No. or College Roll No.');
+        setLoading(false);
+        return;
+      }
+
       // Validate date input
       if (!dateOfBirth) {
         setError('Please enter your date of birth');
@@ -90,7 +97,9 @@ export default function Login({ onLogin }) {
       }
 
       const payload = {
-        autonomousRollNo: rollNumber,
+        autonomousRollNo: trimmedRoll,
+        collegeRollNo: trimmedRoll,
+        rollNo: trimmedRoll,
         dob: dateOfBirth
       };
 
@@ -180,13 +189,13 @@ export default function Login({ onLogin }) {
         {/* Login Form */}
         <form onSubmit={handleSubmit} className="login-form">
           <div className="form-group">
-            <label htmlFor="rollNumber">College/Autonomous Roll Number</label>
+            <label htmlFor="rollNumber">Autonomous Roll No. / College Roll No.</label>
             <input
               id="rollNumber"
               type="text"
               value={rollNumber}
               onChange={(e) => setRollNumber(e.target.value)}
-              placeholder="Enter your roll number"
+              placeholder="Enter Autonomous or College Roll No."
               required
               disabled={loading || !loginOpen}
               autoComplete="off"

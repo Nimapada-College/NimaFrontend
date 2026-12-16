@@ -18,6 +18,7 @@ const UG_SEMESTER_CHOICES = {
     { value: '3', label: '3rd Semester', hint: 'Major CP-5, CP-6 & CP-7' },
   ],
   '2025': [{ value: '1', label: '1st Semester', hint: 'Major CP-1 & CP-2' }],
+  '2026': [{ value: '1', label: '1st Semester', hint: 'Major CP-1 & CP-2' }],
 };
 
 const PG_SEMESTER_CHOICES = {
@@ -39,6 +40,7 @@ const resolveAdmissionYear = (user) => {
   const fromField = String(user?.batch || '').trim();
   if (/^20\d{2}$/.test(fromField)) return fromField;
   const type = String(user?.studentType || '').toUpperCase();
+  if (type.includes('2026')) return '2026';
   if (type.includes('2025')) return '2025';
   if (type.includes('2024')) return '2024';
   const roll = String(user?.autonomousRollNo || user?.['Autonomous Roll No'] || '').toUpperCase();
