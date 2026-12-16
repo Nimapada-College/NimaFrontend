@@ -9,20 +9,12 @@ import CollegeNameHeading from './CollegeNameHeading';
 
 const UG_2026_ADMIT_CARD_ENABLED = import.meta.env.VITE_ENABLE_UG2026_ADMIT_CARD === 'true';
 
-const isUg2026Student = (user) => {
+const isBatch2026Student = (user) => {
   if (!user) return false;
   if (String(user.batch || '').trim() === '2026') return true;
   if (String(user.studentType || '').toUpperCase().includes('2026')) return true;
   const roll = String(user.autonomousRollNo || '').trim().toUpperCase();
-  const isPg =
-    roll.includes('111NAC') ||
-    roll.includes('153NAC') ||
-    roll.includes('155NAC') ||
-    roll.includes('156NAC') ||
-    roll.includes('181NAC') ||
-    roll.startsWith('NACMFC');
-  if (isPg) return false;
-  return /^NAC[A-Z]+26/.test(roll) || /^\d{2}NAC26/.test(roll);
+  return /^NAC[A-Z]+26/.test(roll) || /^\d{2,3}NAC26/.test(roll);
 };
 
 const AdmitCard = ({ user }) => {
@@ -54,7 +46,7 @@ const AdmitCard = ({ user }) => {
     try {
       const token = localStorage.getItem('token');
 
-      if (isUg2026Student(user) && !UG_2026_ADMIT_CARD_ENABLED) {
+      if (isBatch2026Student(user) && !UG_2026_ADMIT_CARD_ENABLED) {
         let hasAbcId = false;
         let existingAbc = null;
         try {
@@ -76,7 +68,7 @@ const AdmitCard = ({ user }) => {
           hasAbcId,
           ABC_ID: existingAbc,
           message:
-            'Admit card for UG 2026 batch is not published yet. It will be displayed after the official college notice.',
+            'Admit card for 2026 batch is not published yet. It will be displayed after the official college notice.',
         });
         return;
       }
@@ -334,6 +326,7 @@ const AdmitCard = ({ user }) => {
   const isPGStudent = () => {
     // Check if it's a PG student by studentType
     if (
+      studentData?.studentType === 'PG2026' ||
       studentData?.studentType === 'PG2025' ||
       studentData?.studentType === 'PG' ||
       studentData?.studentType === 'PG2ND2025'

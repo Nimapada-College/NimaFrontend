@@ -29,6 +29,7 @@ const PG_SEMESTER_CHOICES = {
     { value: '4', label: '4th Semester', hint: 'PG examination' },
   ],
   '2025': [{ value: '1', label: '1st Semester', hint: 'PG examination' }],
+  '2026': [{ value: '1', label: '1st Semester', hint: 'PG examination' }],
 };
 
 const getSemesterChoices = (user, year) => {

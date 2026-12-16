@@ -4,20 +4,12 @@ import axios from 'axios';
 import config from '../config';
 import './Dashboard.css';
 
-const isUg2026User = (user) => {
+const isBatch2026User = (user) => {
   if (!user) return false;
   if (String(user.batch || '').trim() === '2026') return true;
   if (String(user.studentType || '').toUpperCase().includes('2026')) return true;
   const roll = String(user.autonomousRollNo || '').trim().toUpperCase();
-  const isPg =
-    roll.includes('111NAC') ||
-    roll.includes('153NAC') ||
-    roll.includes('155NAC') ||
-    roll.includes('156NAC') ||
-    roll.includes('181NAC') ||
-    roll.startsWith('NACMFC');
-  if (isPg) return false;
-  return /^NAC[A-Z]+26/.test(roll) || /^\d{2}NAC26/.test(roll);
+  return /^NAC[A-Z]+26/.test(roll) || /^\d{2,3}NAC26/.test(roll);
 };
 
 export default function Dashboard({ user }) {
@@ -106,9 +98,9 @@ export default function Dashboard({ user }) {
             <p>
               <strong>ABC ID Mandatory (All Batches):</strong> ABC ID is mandatory for generating and viewing your Admit Card. Please submit your ABC ID below when you need your admit card.
             </p>
-            {isUg2026User(user) && (
+            {isBatch2026User(user) && (
               <p>
-                <strong>UG 2026 Admit Card:</strong> Admit cards for the 2026 batch are not published yet and will be displayed after the official college notice.
+                <strong>2026 Batch Admit Card:</strong> Admit cards for the 2026 batch are not published yet and will be displayed after the official college notice.
               </p>
             )}
           </div>
@@ -128,7 +120,7 @@ export default function Dashboard({ user }) {
             </div>
             <h3>Admit Card</h3>
             <p>
-              {isUg2026User(user)
+              {isBatch2026User(user)
                 ? 'Admit card will be displayed after college notice (ABC ID mandatory)'
                 : !submittedAbcId
                   ? 'ABC ID is mandatory to view and download your examination admit card'
