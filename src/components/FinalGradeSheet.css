@@ -113,72 +113,88 @@
   transform: none !important;
   position: relative;
   background: #ffffff !important;
-  padding: 6px 10px 8px !important;
+  padding: 6px 10px 6px !important;
 }
 
 /* ------------------------------------------------------------
- * PDF-only compression overrides — applied while the sheet is
- * being captured by html2canvas. They shave a small amount of
- * vertical space off every row/section so the rendered image's
- * aspect ratio is close to A4 (1:1.414). Without this the image
- * gets scaled down by html2canvas to fit the page height and
- * the resulting PDF has noticeable horizontal white space.
+ * PDF-only layout overrides — applied while the sheet is
+ * being captured by html2canvas so the rendered image fills a
+ * single full A4 page with a prominent header, balanced rows,
+ * and a consistent summary-to-signature gap.
  * ------------------------------------------------------------ */
 .fgs-sheet--pdf.fgs-sheet--a4 {
-  gap: 3px !important;
+  gap: 5px !important;
 }
 
 .fgs-sheet--pdf .fgs-header {
-  padding-bottom: 0 !important;
-  margin-bottom: 1px !important;
+  padding: 2px 0 3px !important;
+  margin-bottom: 2px !important;
   gap: 8px !important;
 }
 
+.fgs-sheet--pdf .fgs-header-center {
+  padding: 0 2px !important;
+}
+
 .fgs-sheet--pdf .fgs-college-name {
-  font-size: 20px !important;
+  font-size: 23px !important;
   margin: 0 !important;
-  line-height: 1.1 !important;
+  line-height: 1.14 !important;
+  letter-spacing: 0.15px !important;
+  white-space: nowrap !important;
 }
 
 .fgs-sheet--pdf .fgs-affiliation {
-  margin: 1px 0 0 !important;
-  font-size: 12px !important;
+  margin: 2px 0 0 !important;
+  font-size: 13.5px !important;
+  line-height: 1.2 !important;
 }
 
 .fgs-sheet--pdf .fgs-exam-title {
-  margin: 2px 0 0 !important;
+  margin: 3px 0 0 !important;
   padding: 0 !important;
-  font-size: 16px !important;
+  font-size: 19.5px !important;
+  line-height: 1.18 !important;
 }
 
 .fgs-sheet--pdf .fgs-exam-type {
-  margin-top: 2px !important;
-  font-size: 12px !important;
+  margin-top: 3px !important;
+  font-size: 13.5px !important;
+  line-height: 1.2 !important;
 }
 
 .fgs-sheet--pdf .fgs-logo {
-  width: 108px !important;
-  height: 108px !important;
+  width: 118px !important;
+  height: 118px !important;
 }
 
 .fgs-sheet--pdf .fgs-content-box {
   flex: 1 !important;
   padding: 6px 8px 8px !important;
-  gap: 3px !important;
+  gap: 5px !important;
 }
 
 .fgs-sheet--pdf .fgs-student-info {
-  padding: 1px 2px 2px !important;
+  padding: 2px 3px 4px !important;
 }
 
 .fgs-sheet--pdf .fgs-student-row {
-  margin: 1px 0 !important;
+  font-size: 13.5px !important;
+  margin: 2px 0 !important;
+}
+
+.fgs-sheet--pdf .fgs-table col.fgs-col-papers {
+  width: 10% !important;
+}
+
+.fgs-sheet--pdf .fgs-table col.fgs-col-title {
+  width: 34% !important;
 }
 
 .fgs-sheet--pdf .fgs-th {
-  padding: 2.5px 3px !important;
-  font-size: 9.5px !important;
-  line-height: 1.15 !important;
+  padding: 3px 3px !important;
+  font-size: 10px !important;
+  line-height: 1.18 !important;
 }
 
 .fgs-sheet--pdf .fgs-td,
@@ -189,39 +205,40 @@
 .fgs-sheet--pdf .fgs-td-total-left,
 .fgs-sheet--pdf .fgs-td-total,
 .fgs-sheet--pdf .fgs-td-total-empty {
-  padding: 2px 3px !important;
-  font-size: 10px !important;
-  line-height: 1.18 !important;
+  padding: 2.5px 3px !important;
+  font-size: 10.2px !important;
+  line-height: 1.2 !important;
 }
 
 .fgs-sheet--pdf .fgs-td-title,
 .fgs-sheet--pdf .fgs-td-code {
-  font-size: 9.5px !important;
-  line-height: 1.15 !important;
+  font-size: 9.8px !important;
+  line-height: 1.18 !important;
   padding-left: 5px !important;
+  padding-right: 4px !important;
 }
 
 .fgs-sheet--pdf .fgs-sem-title-row td {
-  padding: 2.5px 8px !important;
-  font-size: 11.5px !important;
-  line-height: 1.15 !important;
+  padding: 3px 8px !important;
+  font-size: 12px !important;
+  line-height: 1.2 !important;
 }
 
 .fgs-sheet--pdf .fgs-sem-sgpa-row td {
-  padding: 1.5px 12px 2px !important;
-  font-size: 11px !important;
-  line-height: 1.15 !important;
+  padding: 2px 12px 2.5px !important;
+  font-size: 11.5px !important;
+  line-height: 1.2 !important;
 }
 
 /* Slightly larger, easier-to-read 4th Semester table in PDF */
 .fgs-sheet--pdf .fgs-sem-body--fourth .fgs-sem-title-row td {
-  padding: 3.5px 8px !important;
-  font-size: 12.5px !important;
+  padding: 4px 8px !important;
+  font-size: 12.8px !important;
 }
 
 .fgs-sheet--pdf .fgs-sem-body--fourth .fgs-th {
-  padding: 3px 3px !important;
-  font-size: 10.5px !important;
+  padding: 3.5px 3px !important;
+  font-size: 10.8px !important;
 }
 
 .fgs-sheet--pdf .fgs-sem-body--fourth .fgs-td,
@@ -230,16 +247,16 @@
 .fgs-sheet--pdf .fgs-sem-body--fourth .fgs-td-total-left,
 .fgs-sheet--pdf .fgs-sem-body--fourth .fgs-td-total,
 .fgs-sheet--pdf .fgs-sem-body--fourth .fgs-td-total-empty {
-  padding: 3px 3.5px !important;
-  font-size: 11px !important;
-  line-height: 1.22 !important;
+  padding: 3.5px 3.5px !important;
+  font-size: 11.2px !important;
+  line-height: 1.24 !important;
 }
 
 .fgs-sheet--pdf .fgs-sem-body--fourth .fgs-td-title,
 .fgs-sheet--pdf .fgs-sem-body--fourth .fgs-td-code {
-  padding: 3px 3.5px 3px 6px !important;
+  padding: 3.5px 4px 3.5px 6px !important;
   font-size: 10.5px !important;
-  line-height: 1.2 !important;
+  line-height: 1.22 !important;
 }
 
 .fgs-sheet--pdf .fgs-sem-body--fourth .fgs-sem-sgpa-row td {
@@ -247,10 +264,10 @@
   font-size: 12px !important;
 }
 
-/* Keep GRAND TOTAL immediately below 4th Semester; push only signatures to bottom */
+/* Keep GRAND TOTAL below 4th Semester with fixed Pic-2 signature gap */
 .fgs-sheet--pdf .fgs-summary-section {
-  flex: 1 !important;
-  align-items: stretch !important;
+  flex: 0 0 auto !important;
+  align-items: flex-start !important;
   margin-top: 6px !important;
   padding-top: 4px !important;
 }
@@ -262,26 +279,31 @@
 }
 
 .fgs-sheet--pdf .fgs-summary-row-spaced {
-  margin-top: 4px !important;
+  margin-top: 7px !important;
 }
 
-.fgs-sheet--pdf .fgs-sign-block,
+.fgs-sheet--pdf .fgs-sign-block {
+  margin-top: 26px !important;
+  padding-top: 0 !important;
+  gap: 2px !important;
+}
+
 .fgs-sheet--pdf .fgs-sign-block-right {
-  margin-top: auto !important;
-  padding-top: 10px !important;
-  gap: 1px !important;
+  margin-top: 20px !important;
+  padding-top: 0 !important;
+  gap: 2px !important;
 }
 
 .fgs-sheet--pdf .fgs-sign-placeholder {
-  height: 44px !important;
+  height: 50px !important;
 }
 
 .fgs-sheet--pdf .fgs-pub-date {
-  margin-bottom: 4px !important;
+  margin-bottom: 11px !important;
 }
 
 .fgs-sheet--pdf .fgs-cgpa-label {
-  margin-bottom: 3px !important;
+  margin-bottom: 5px !important;
 }
 
 /* Extra-dense fallback only when content exceeds 1129px at A4 width */
@@ -352,8 +374,20 @@
   font-size: 10px !important;
 }
 
+.fgs-sheet--pdf-compact .fgs-sign-block {
+  margin-top: 14px !important;
+}
+
+.fgs-sheet--pdf-compact .fgs-sign-block-right {
+  margin-top: 10px !important;
+}
+
+.fgs-sheet--pdf-compact .fgs-pub-date {
+  margin-bottom: 6px !important;
+}
+
 .fgs-sheet--pdf-compact .fgs-sign-placeholder {
-  height: 28px !important;
+  height: 30px !important;
 }
 
 .fgs-wrapper--pdf-capturing {
@@ -880,8 +914,8 @@
     max-width: none;
     height: 293mm;
     min-height: 293mm;
-    padding: 6px 10px 8px;
-    gap: 3px;
+    padding: 6px 10px 6px;
+    gap: 5px;
     box-shadow: none;
     border: 1.5px solid #2c2c2c;
     overflow: hidden;
@@ -890,54 +924,72 @@
   }
 
   .fgs-header {
-    padding-bottom: 0;
-    margin-bottom: 1px;
+    padding: 2px 0 3px;
+    margin-bottom: 2px;
     gap: 8px;
   }
 
+  .fgs-header-center {
+    padding: 0 2px;
+  }
+
   .fgs-logo {
-    width: 108px;
-    height: 108px;
+    width: 118px;
+    height: 118px;
   }
 
   .fgs-college-name {
-    font-size: 20px;
-    line-height: 1.1;
+    font-size: 23px;
+    line-height: 1.14;
+    letter-spacing: 0.15px;
+    white-space: nowrap;
   }
 
   .fgs-affiliation {
-    margin: 1px 0 0;
-    font-size: 12px;
+    margin: 2px 0 0;
+    font-size: 13.5px;
+    line-height: 1.2;
   }
 
   .fgs-exam-title {
-    margin: 2px 0 0;
-    font-size: 16px;
+    margin: 3px 0 0;
+    font-size: 19.5px;
+    line-height: 1.18;
   }
 
   .fgs-exam-type {
-    margin-top: 2px;
-    font-size: 12px;
+    margin-top: 3px;
+    font-size: 13.5px;
+    line-height: 1.2;
   }
 
   .fgs-content-box {
     flex: 1;
     padding: 6px 8px 8px;
-    gap: 3px;
+    gap: 5px;
   }
 
   .fgs-student-info {
-    padding: 1px 2px 2px;
+    padding: 2px 3px 4px;
   }
 
   .fgs-student-row {
-    margin: 1px 0;
+    font-size: 13.5px;
+    margin: 2px 0;
+  }
+
+  .fgs-table col.fgs-col-papers {
+    width: 10%;
+  }
+
+  .fgs-table col.fgs-col-title {
+    width: 34%;
   }
 
   .fgs-th {
-    padding: 2.5px 3px;
-    font-size: 9.5px;
-    line-height: 1.15;
+    padding: 3px 3px;
+    font-size: 10px;
+    line-height: 1.18;
   }
 
   .fgs-td,
@@ -948,38 +1000,39 @@
   .fgs-td-total-left,
   .fgs-td-total,
   .fgs-td-total-empty {
-    padding: 2px 3px;
-    font-size: 10px;
-    line-height: 1.18;
+    padding: 2.5px 3px;
+    font-size: 10.2px;
+    line-height: 1.2;
   }
 
   .fgs-td-title,
   .fgs-td-code {
-    font-size: 9.5px;
-    line-height: 1.15;
+    font-size: 9.8px;
+    line-height: 1.18;
     padding-left: 5px;
+    padding-right: 4px;
   }
 
   .fgs-sem-title-row td {
-    padding: 2.5px 8px;
-    font-size: 11.5px;
-    line-height: 1.15;
+    padding: 3px 8px;
+    font-size: 12px;
+    line-height: 1.2;
   }
 
   .fgs-sem-sgpa-row td {
-    padding: 1.5px 12px 2px;
-    font-size: 11px;
-    line-height: 1.15;
+    padding: 2px 12px 2.5px;
+    font-size: 11.5px;
+    line-height: 1.2;
   }
 
   .fgs-sem-body--fourth .fgs-sem-title-row td {
-    padding: 3.5px 8px;
-    font-size: 12.5px;
+    padding: 4px 8px;
+    font-size: 12.8px;
   }
 
   .fgs-sem-body--fourth .fgs-th {
-    padding: 3px 3px;
-    font-size: 10.5px;
+    padding: 3.5px 3px;
+    font-size: 10.8px;
   }
 
   .fgs-sem-body--fourth .fgs-td,
@@ -988,16 +1041,16 @@
   .fgs-sem-body--fourth .fgs-td-total-left,
   .fgs-sem-body--fourth .fgs-td-total,
   .fgs-sem-body--fourth .fgs-td-total-empty {
-    padding: 3px 3.5px;
-    font-size: 11px;
-    line-height: 1.22;
+    padding: 3.5px 3.5px;
+    font-size: 11.2px;
+    line-height: 1.24;
   }
 
   .fgs-sem-body--fourth .fgs-td-title,
   .fgs-sem-body--fourth .fgs-td-code {
-    padding: 3px 3.5px 3px 6px;
+    padding: 3.5px 4px 3.5px 6px;
     font-size: 10.5px;
-    line-height: 1.2;
+    line-height: 1.22;
   }
 
   .fgs-sem-body--fourth .fgs-sem-sgpa-row td {
@@ -1006,8 +1059,8 @@
   }
 
   .fgs-summary-section {
-    flex: 1;
-    align-items: stretch;
+    flex: 0 0 auto;
+    align-items: flex-start;
     margin-top: 6px;
     padding-top: 4px;
   }
@@ -1019,25 +1072,30 @@
   }
 
   .fgs-summary-row-spaced {
-    margin-top: 4px;
+    margin-top: 7px;
   }
 
-  .fgs-sign-block,
+  .fgs-sign-block {
+    margin-top: 26px;
+    padding-top: 0;
+    gap: 2px;
+  }
+
   .fgs-sign-block-right {
-    margin-top: auto;
-    padding-top: 10px;
-    gap: 1px;
+    margin-top: 20px;
+    padding-top: 0;
+    gap: 2px;
   }
 
   .fgs-sign-placeholder {
-    height: 44px;
+    height: 50px;
   }
 
   .fgs-pub-date {
-    margin-bottom: 4px;
+    margin-bottom: 11px;
   }
 
   .fgs-cgpa-label {
-    margin-bottom: 3px;
+    margin-bottom: 5px;
   }
 }
