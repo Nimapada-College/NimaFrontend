@@ -12,6 +12,7 @@ import "./FinalGradeSheet.css";
 
 const PDF_MARGIN_MM = 3;
 const A4_WIDTH_PX = 794; // 210mm at 96dpi
+const A4_CONTENT_HEIGHT_PX = Math.floor((A4_WIDTH_PX * (297 - PDF_MARGIN_MM * 2)) / (210 - PDF_MARGIN_MM * 2)); // 1132px for full A4 aspect ratio
 
 /** Repeating white college-name tiles — fills entire light-blue content box */
 function buildWatermarkPatternBackground(text) {
@@ -208,11 +209,16 @@ export default function FinalGradeSheet({ user }) {
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       await waitForImages(el);
 
-      // offsetHeight/offsetWidth INCLUDE borders, scrollHeight does NOT —
-      // using scrollHeight here would clip the 2px top/bottom border in the
-      // exported PDF, so we use offsetHeight + a small safety buffer.
+      if (el.getBoundingClientRect().height > A4_CONTENT_HEIGHT_PX) {
+        el.classList.add('fgs-sheet--pdf-compact');
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      }
+
       const captureWidth = Math.max(A4_WIDTH_PX, el.offsetWidth);
-      const captureHeight = Math.ceil(el.getBoundingClientRect().height) + 4;
+      const captureHeight = Math.max(
+        A4_CONTENT_HEIGHT_PX,
+        Math.ceil(el.getBoundingClientRect().height)
+      );
 
       const canvas = await html2canvas(el, {
         scale: 2,
@@ -244,7 +250,7 @@ export default function FinalGradeSheet({ user }) {
       }
 
       const x = PDF_MARGIN_MM + (contentW - imgW) / 2;
-      const y = PDF_MARGIN_MM;
+      const y = PDF_MARGIN_MM + (contentH - imgH) / 2;
 
       pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', x, y, imgW, imgH);
 
@@ -255,7 +261,7 @@ export default function FinalGradeSheet({ user }) {
       console.error('Error generating PDF:', err);
       alert(`Failed to generate PDF. Please try again.${err?.message ? `\n\n${err.message}` : ''}`);
     } finally {
-      el.classList.remove('fgs-sheet--pdf');
+      el.classList.remove('fgs-sheet--pdf', 'fgs-sheet--pdf-compact');
       if (wrapper) wrapper.classList.remove('fgs-wrapper--pdf-capturing');
       document.body.style.overflow = originalBodyOverflow;
       window.scrollTo(originalScrollX, originalScrollY);
