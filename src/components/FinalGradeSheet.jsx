@@ -10,9 +10,9 @@ import { fetchPGAllSemestersByRollNo } from "../services/marksheetService";
 import { mapPGAllSemestersToGradeSheet } from "../utils/finalGradeSheetMapper";
 import "./FinalGradeSheet.css";
 
-const PDF_MARGIN_MM = 3;
+const PDF_MARGIN_MM = 2;
 const A4_WIDTH_PX = 794; // 210mm at 96dpi
-const A4_CONTENT_HEIGHT_PX = Math.floor((A4_WIDTH_PX * (297 - PDF_MARGIN_MM * 2)) / (210 - PDF_MARGIN_MM * 2)); // 1132px for full A4 aspect ratio
+const A4_CONTENT_HEIGHT_PX = Math.floor((A4_WIDTH_PX * (297 - PDF_MARGIN_MM * 2)) / (210 - PDF_MARGIN_MM * 2)); // 1129px for full A4 aspect ratio
 
 /** Repeating white college-name tiles — fills entire light-blue content box */
 function buildWatermarkPatternBackground(text) {
@@ -45,9 +45,12 @@ async function waitForImages(element) {
   );
 }
 
+const isFourthSemester = (semester) =>
+  String(semester?.title || '').toUpperCase().includes('FOURTH');
+
 const SemesterSection = memo(function SemesterSection({ semester }) {
   return (
-    <tbody className="fgs-sem-body">
+    <tbody className={`fgs-sem-body${isFourthSemester(semester) ? ' fgs-sem-body--fourth' : ''}`}>
       <tr className="fgs-sem-title-row">
         <td colSpan={10}>{semester.title}</td>
       </tr>
