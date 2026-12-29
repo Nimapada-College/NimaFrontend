@@ -373,8 +373,8 @@ export default function FinalGradeSheet({ user }) {
                 <span className="fgs-summary-label">RESULT : {summary.result}</span>
               </div>
               <div className="fgs-sign-block">
-                 <img src="/PRINCIPAL_WBGold.png" alt="Principal Signature" className="fgs-sign-placeholder" crossOrigin="anonymous" />
-                {/* <img src="/Principal.png" alt="Principal Signature" className="fgs-sign-placeholder" crossOrigin="anonymous" /> */}
+                 {/* <img src="/PRINCIPAL_WBGold.png" alt="Principal Signature" className="fgs-sign-placeholder" crossOrigin="anonymous" /> */}
+                <img src="/Principal.png" alt="Principal Signature" className="fgs-sign-placeholder" crossOrigin="anonymous" />
                 <div className="fgs-sign-label">PRINCIPAL</div>
               </div>
             </div>
@@ -385,9 +385,8 @@ export default function FinalGradeSheet({ user }) {
                 Date of Publication of Result : {summary.dateOfPublication}
               </div>
               <div className="fgs-sign-block-right">
-                <img src="/EXAMINER_WBGold.png" alt="Controller of Examinations Signature" className="fgs-sign-placeholder" crossOrigin="anonymous" />
-
-                {/* <img src="/examiner.png" alt="Controller of Examinations Signature" className="fgs-sign-placeholder" crossOrigin="anonymous" /> */}
+                {/* <img src="/EXAMINER_WBGold.png" alt="Controller of Examinations Signature" className="fgs-sign-placeholder" crossOrigin="anonymous" /> */}
+                <img src="/examiner.png" alt="Controller of Examinations Signature" className="fgs-sign-placeholder" crossOrigin="anonymous" />
                 <div className="fgs-sign-label-red">CONTROLLER OF EXAMINATIONS</div>
               </div>
             </div>
